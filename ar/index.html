@@ -175,6 +175,52 @@ html[lang=ar] .toast{font-family:"IBM Plex Sans Arabic",sans-serif}
 .bars i{width:22px;border-radius:5px;background:#5fa4e8}.bars i:last-child{background:var(--orange)}
 .ring{margin-top:auto;align-self:flex-end}
 
+
+/* Ask UrbanFix */
+.ask{background:#fff}
+.askw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(32px,5vw,72px);align-items:center}
+.ask .new{background:var(--orange);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;margin-inline-end:8px}
+.lead2{color:var(--mute);font-size:18px;margin-top:18px;max-width:560px}
+.ticks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}.ticks li::before{content:"✓";color:var(--green);font-weight:700}
+.askm{background:#0B3A68;border-radius:28px;padding:28px;color:#14243a;box-shadow:0 30px 70px rgba(11,58,104,.2);min-height:470px}
+.askm .q{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:16px 18px;font-weight:500;font-size:16.5px}
+.askm .q svg{width:22px;height:22px;flex:none}
+.askm .qt{white-space:nowrap;overflow:hidden;min-width:0}
+.askm .cur{width:2px;height:20px;background:#1167B0;flex:none;opacity:0}
+.askm .dots{display:flex;gap:6px;padding:16px 6px;height:44px;opacity:0}.askm .dots i{width:8px;height:8px;border-radius:50%;background:#9fc3e6}
+.askm .ans{background:#fff;border-radius:18px;padding:20px}
+.askm .tags{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:600}
+.askm .ai{background:#eaf2fb;color:#0d5596;border-radius:99px;padding:4px 10px}
+.askm .ok{background:#e7f4ec;color:#1b5e20;border-radius:99px;padding:4px 10px}
+.askm .at{font-size:16px;margin:14px 0 16px}
+.bars2{display:grid;gap:8px}
+.bars2 div{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.bars2 i{display:block;height:14px;border-radius:7px;background:#5fa4e8;width:var(--w);transform-origin:left center}
+html[dir=rtl] .bars2 i{transform-origin:right center}
+.bars2 div:first-child i{background:var(--orange)}
+.bars2 b{text-align:end;font-weight:600}
+.askm .sl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;font-weight:600;color:#1167B0}
+.askm .sl small{color:#8a97a8;font-weight:500}
+@media(max-width:900px){.askw{grid-template-columns:1fr}}
+@media(max-width:600px){.askm .qt,html[dir=rtl] .askm .qt{white-space:normal;animation-name:qfade;animation-timing-function:ease}.askm .cur{display:none}}
+@keyframes qfade{0%,4%{opacity:0}12%,100%{opacity:1}}
+.askm *{animation-duration:11s;animation-iteration-count:infinite}
+.askm .qt{animation-name:type;animation-timing-function:steps(36,end)}
+html[dir=rtl] .askm .qt{animation-name:typeR}
+.askm .cur{animation-name:cur}
+.askm .dots{animation-name:dots}
+.askm .ans{animation-name:ans}
+.askm .bars2 i{animation-name:bar}
+.askm .bars2 div:nth-child(2) i{animation-delay:.12s}.askm .bars2 div:nth-child(3) i{animation-delay:.24s}.askm .bars2 div:nth-child(4) i{animation-delay:.36s}.askm .bars2 div:nth-child(5) i{animation-delay:.48s}
+.askm .ok{transform-origin:center;animation-name:okp}
+@keyframes type{0%,4%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes typeR{0%,4%{clip-path:inset(0 0 0 100%)}30%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes cur{0%,3%{opacity:0}4%,30%{opacity:1}31%,100%{opacity:0}}
+@keyframes dots{0%,31%{opacity:0}33%,40%{opacity:1}42%,100%{opacity:0}}
+@keyframes ans{0%,41%{opacity:0;transform:translateY(12px)}46%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes bar{0%,46%{transform:scaleX(0)}56%,100%{transform:scaleX(1)}}
+@keyframes okp{0%,58%{opacity:0;transform:scale(.6)}62%,100%{opacity:1;transform:none}}
 /* journey */
 .journey{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
 .journey::before{content:"";position:absolute;inset-inline:40px calc(25% - 40px);top:38px;height:4px;background:repeating-linear-gradient(90deg,var(--orange) 0 12px,transparent 12px 22px);transform-origin:left center;transform:scaleX(0);transition:transform 1.8s ease-out}
@@ -230,7 +276,7 @@ footer img{height:36px;width:auto}
 <header>
  <nav class="nav" aria-label="Main">
   <a href="#top" aria-label="UrbanFix"><img src="/assets/logo-horizontal.png" alt="UrbanFix" width="115" height="42"></a>
-  <div class="links"><a href="#audiences" data-i="nav.who">لمن</a><a href="#how" data-i="nav.how">كيف يعمل</a><a href="#platform" data-i="nav.platform">المنصة</a></div>
+  <div class="links"><a href="#audiences" data-i="nav.who">لمن</a><a href="#how" data-i="nav.how">كيف يعمل</a><a href="#platform" data-i="nav.platform">المنصة</a><a href="#ask">Ask UrbanFix</a></div>
   <div class="langs" role="group" aria-label="Language">
    <a href="/" lang="en" hreflang="en" data-lang="en">EN</a>
    <a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">FR</a>
@@ -259,7 +305,7 @@ footer img{height:36px;width:auto}
   <div class="kick" data-i="aud.kick">لمن</div>
   <h2 data-i="aud.title">مصمَّم للأطراف الثلاثة في كل شارع</h2>
   <div class="aud">
-   <article><div class="ic" style="background:#eaf2fb"><svg viewBox="0 0 24 24" stroke="#1167B0"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3 data-i="a1.t">البلديات والسلطات المحلية</h3><p data-i="a1.p">خريطة حيّة لكل البلاغات في منطقتك، وآجال يلتزم بها كل مقدّم خدمة.</p><ul><li data-i="a1.1">فرز في بضع نقرات</li><li data-i="a1.2">الموافقات والتصعيد</li><li data-i="a1.3">لوحات قيادة وتقارير مجدولة</li></ul></article>
+   <article><div class="ic" style="background:#eaf2fb"><svg viewBox="0 0 24 24" stroke="#1167B0"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3 data-i="a1.t">البلديات والسلطات المحلية</h3><p data-i="a1.p">خريطة حيّة لكل البلاغات في منطقتك، وآجال يلتزم بها كل مقدّم خدمة.</p><ul><li data-i="a1.1">فرز في بضع نقرات</li><li data-i="a1.2">الموافقات والتصعيد</li><li data-i="a1.3">لوحات قيادة وتقارير مجدولة</li><li data-i="a1.4">متابعة أي بلاغ وتلقّي إشعار بكل تغيير</li></ul></article>
    <article><div class="ic" style="background:#fff1e6"><svg viewBox="0 0 24 24" stroke="#F47B20"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/></svg></div><h3 data-i="a2.t">مقدّمو الخدمات</h3><p data-i="a2.p">الأعمال التي تدخل في اختصاصك ومنطقتك فقط، مخطَّطة ومغلقة بإثبات من الميدان.</p><ul><li data-i="a2.1">خطط عمل وفرق ميدانية</li><li data-i="a2.2">صور إثبات تُلتقط في الموقع</li><li data-i="a2.3">آجال واضحة ومنصفة</li></ul></article>
    <article><div class="ic" style="background:#e8f5ec"><svg viewBox="0 0 24 24" stroke="#2e9e5b"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="11" r="3"/></svg></div><h3 data-i="a3.t">المواطنون</h3><p data-i="a3.p">التقط صورة وأرسلها وتابعها حتى الإصلاح. دون استمارات ولا مكالمات.</p><ul><li data-i="a3.1">صورة واحدة والـGPS يتكفّل بالباقي</li><li data-i="a3.2">متابعة بلاغ قريب موجود</li><li data-i="a3.3">تمويه الوجوه واللوحات</li></ul></article>
   </div>
@@ -284,7 +330,7 @@ footer img{height:36px;width:auto}
      <g class="ok"><circle cx="466" cy="150" r="21" fill="#fff"/><path d="M456 150l7 7 13-13" fill="none" stroke="#F47B20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
     </svg></div>
    </div>
-   <div class="t o"><h3 data-i="sl.t">آجال محترمة</h3><p data-i="sl.p">عدّادات، وتنبيهات قبل التجاوز، وتصعيد.</p>
+   <div class="t o"><h3 data-i="sl.t">آجال محترمة</h3><p data-i="sl.p">عدّادات، وتنبيهات قبل التجاوز، وتصعيد على ثلاثة مستويات حتى جهات التصعيد في البلدية.</p>
     <svg class="ring" viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="180 252" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg></div>
    <div class="t"><h3 data-i="ai.t">فرز بمساعدة الذكاء الاصطناعي</h3><p data-i="ai.p">اقتراح النوع والأولوية وملخّصات واضحة.</p><div class="art"><span class="chipx">✦ <span data-i="ai.c">الإنارة العمومية · عالية</span></span></div></div>
    <div class="t dup anim"><h3 data-i="dp.t">تجميع البلاغات المكرّرة</h3><p data-i="dp.p">البلاغات القريبة عن المشكلة نفسها تصبح تدخّلًا واحدًا.</p>
@@ -300,10 +346,39 @@ footer img{height:36px;width:auto}
       <g class="soft" filter="url(#bl)"><rect x="82" y="64" width="56" height="18" rx="4" fill="#fff"/><rect x="88" y="69" width="44" height="8" rx="2" fill="#7d8ea3"/></g>
       <rect class="scan" x="0" y="4" width="220" height="3" fill="#1167B0" opacity="0"/></g>
     </svg></div></div>
-   <div class="t wide"><h3 data-i="db.t">لوحات قيادة وتقارير</h3><p data-i="db.p">خرائط واتجاهات وأداء مقدّمي الخدمات وتصديرات مجدولة تصل إلى البريد مباشرة.</p>
+   <div class="t"><h3 data-i="db.t">لوحات قيادة وتقارير</h3><p data-i="db.p">خرائط واتجاهات وأداء مقدّمي الخدمات وتصديرات مجدولة تصل إلى البريد مباشرة.</p>
     <div class="bars" aria-hidden="true"><i style="height:45%"></i><i style="height:64%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:100%"></i></div></div>
+   <div class="t l"><h3 data-i="ds.t">حسم الخلافات بإنصاف</h3><p data-i="ds.p">عند الخلاف بين البلدية ومقدّم الخدمة، يفصل حَكَم في الأمر. القرار نهائي ويُسجَّل سبب التأخير.</p>
+    <svg class="ring" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="#1167B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v48M20 56h24M12 16h40M12 16l-8 18a8 8 0 0 0 16 0zM52 16l-8 18a8 8 0 0 0 16 0z"/></svg></div>
    <div class="t o wide lang anim"><h3 data-i="lg.t">العربية والفرنسية والإنجليزية</h3><p data-i="lg.p">مع دعم الكتابة من اليمين إلى اليسار في التطبيق وواجهة الإدارة والرسائل.</p>
     <div class="lw" aria-hidden="true"><span lang="en">Welcome</span><span lang="fr">Bienvenue</span><span lang="ar">مرحبًا</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="ask" id="ask">
+ <div class="w askw">
+  <div class="askt">
+   <div class="kick"><span class="new" data-i="ask.new">جديد</span> Ask UrbanFix</div>
+   <h2 data-i="ask.title">اطرح سؤالًا عن مدينتك، واحصل على الإجابة في ثوانٍ.</h2>
+   <p class="lead2" data-i="ask.p">يطرح المسؤولون وصنّاع القرار أسئلتهم بكلماتهم، بالعربية أو الفرنسية أو الإنجليزية. وتجيب UrbanFix بأرقام وجداول ورسوم بيانية، يكتبها الذكاء الاصطناعي من بياناتكم.</p>
+   <ul class="ticks"><li data-i="ask.b1">كل رقم يُتحقَّق منه في قاعدة البيانات</li><li data-i="ask.b2">كل رقم يفتح البلاغات المعنية</li><li data-i="ask.b3">لا يرى كل مستخدم إلا البيانات المسموح له بها</li><li data-i="ask.b4">يعمل مع مزوّد الذكاء الاصطناعي الذي تختارونه</li></ul>
+  </div>
+  <div class="askm anim" aria-hidden="true">
+   <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="#1167B0" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="qt" data-i="ask.q">ما المناطق التي سجّلت أكثر الإصلاحات المتأخرة هذا الشهر؟</span><span class="cur"></span></div>
+   <div class="dots"><i></i><i></i><i></i></div>
+   <div class="ans">
+    <div class="tags"><span class="ai" data-i="ask.ai">مكتوب بالذكاء الاصطناعي</span><span class="ok"><b>✓</b> <span data-i="ask.ok">كل الأرقام مُتحقَّق منها في البيانات</span></span></div>
+    <p class="at" data-i="ask.a">سجّلت المنطقة 4 أكثر الإصلاحات المتأخرة هذا الشهر (12)، تليها المنطقة 2 (8) والمنطقة 7 (5).</p>
+    <div class="bars2">
+     <div><span><span data-i="ask.z">المنطقة</span> 4</span><i style="--w:100%"></i><b>12</b></div>
+     <div><span><span data-i="ask.z">المنطقة</span> 2</span><i style="--w:67%"></i><b>8</b></div>
+     <div><span><span data-i="ask.z">المنطقة</span> 7</span><i style="--w:42%"></i><b>5</b></div>
+     <div><span><span data-i="ask.z">المنطقة</span> 1</span><i style="--w:25%"></i><b>3</b></div>
+     <div><span><span data-i="ask.z">المنطقة</span> 5</span><i style="--w:17%"></i><b>2</b></div>
+    </div>
+    <div class="sl"><span data-i="ask.link">عرض البلاغات الـ12 ←</span><small data-i="ask.ex">مثال</small></div>
+   </div>
   </div>
  </div>
 </section>
@@ -371,7 +446,7 @@ en:{"nav.who":"Who it's for","nav.how":"How it works","nav.platform":"Platform",
 "a3.t":"Citizens","a3.p":"Take a photo, send it, follow it until it's fixed. No forms, no phone calls.","a3.1":"One photo, GPS does the rest","a3.2":"Follow an existing report nearby","a3.3":"Faces and plates blurred",
 "pl.kick":"The platform","pl.title":"Everything a city needs to keep its promises",
 "rt.t":"Smart routing","rt.p":"The type of problem and the place decide who acts. No manual dispatch, no lost tickets.","rt.n0":"Pothole · Zone 4","rt.n1":"Lighting crew","rt.n2":"Roads contractor","rt.n3":"Water utility",
-"sl.t":"Deadlines that hold","sl.p":"Clocks, alerts before a breach, escalation.",
+"sl.t":"Deadlines that hold",
 "ai.t":"AI-assisted triage","ai.p":"Suggested type and priority, clean summaries.","ai.c":"Street lighting · High",
 "dp.t":"Duplicates grouped","dp.p":"Nearby reports of the same problem become one job.","dp.c":"Reported 3 times",
 "pv.t":"Privacy by design","pv.p":"Faces and plates blurred on the phone before upload.",
@@ -382,7 +457,8 @@ en:{"nav.who":"Who it's for","nav.how":"How it works","nav.platform":"Platform",
 "bd.1":"Hosted in your region","bd.2":"Two-factor sign-in","bd.3":"Tamper-evident logs","call.t":"Prefer to talk? Call us","bd.4":"Your city's name on the app",
 "f.name":"Full name","f.email":"Work email","f.org":"Organisation","f.phone":"Phone","f.type":"Type of organisation","f.choose":"Choose…","f.t1":"Municipality or local authority","f.t2":"Ministry or public agency","f.t3":"Utility or service provider","f.t4":"Other","f.country":"Country","f.date":"Preferred date","f.time":"Preferred time","f.am":"Morning","f.pm":"Afternoon","f.any":"Any time","f.format":"Format","f.online":"Online","f.onsite":"In person","f.msg":"Message (optional)","f.msgph":"City size, priorities, questions…","f.consent":"I agree that UrbanFix may use this information to contact me about this demo.","f.req":"required","f.submit":"Request my demo",
 "m.sending":"Sending…","m.missing":"Please fill in the required fields.","m.email":"Please enter a valid email address.","m.ok":"Thank you! Your request has been sent. We'll contact you to confirm the date.","m.err":"Your request could not be sent. Please try again, or write to us at "+TO+".","m.preview":"Preview only: nothing was sent. On urbanfix.city this form is emailed to "+TO+".",
-"ft.tag":"The digital platform for maintaining urban public spaces.","ft.rights":"All rights reserved.","title":"UrbanFix – See every street issue. Fix it faster."},
+"ft.tag":"The digital platform for maintaining urban public spaces.","ft.rights":"All rights reserved.","a1.4":"Follow any report and get notified of every change","sl.p":"Clocks, alerts before a breach, and escalation in three levels, up to the authority's escalation contacts.","ds.t":"Disagreements settled fairly","ds.p":"When an authority and a provider disagree, an arbiter decides. The decision is final and the cause of the delay is recorded.","ask.new":"New","ask.title":"Ask a question about your city. Get the answer in seconds.","ask.p":"Managers and decision-makers ask in their own words, in Arabic, French or English. UrbanFix answers with figures, tables and charts, written by AI from your own data.","ask.b1":"Every figure is checked against the database","ask.b2":"Every number opens the Signals behind it","ask.b3":"Each person sees only the data they are allowed to see","ask.b4":"Works with the AI provider of your choice","ask.q":"Which areas had the most late repairs this month?","ask.ai":"AI-generated","ask.ok":"All figures checked against the data","ask.a":"Zone 4 had the most late repairs this month (12), ahead of Zone 2 (8) and Zone 7 (5).","ask.z":"Zone","ask.link":"Show the 12 Signals →","ask.ex":"Example",
+"title":"UrbanFix – See every street issue. Fix it faster."},
 fr:{"nav.who":"Pour qui","nav.how":"Comment ça marche","nav.platform":"Plateforme","cta.demo":"Demander une démo",
 "hero.t1":"Chaque problème de rue, visible.","hero.t2":"Réparé plus vite.","hero.lead":"UrbanFix transforme les photos des citoyens en interventions suivies pour les collectivités et leurs prestataires, du premier signalement à la réparation.",
 "who.1":"Communes","who.2":"Ministères","who.3":"Opérateurs et prestataires","who.4":"Citoyens",
@@ -396,7 +472,7 @@ fr:{"nav.who":"Pour qui","nav.how":"Comment ça marche","nav.platform":"Platefor
 "a3.t":"Citoyens","a3.p":"Une photo, un envoi, et vous suivez jusqu'à la réparation. Sans formulaire ni appel.","a3.1":"Une photo, le GPS fait le reste","a3.2":"Suivre un signalement proche existant","a3.3":"Visages et plaques floutés",
 "pl.kick":"La plateforme","pl.title":"Tout ce qu'il faut à une ville pour tenir ses engagements",
 "rt.t":"Orientation automatique","rt.p":"Le type de problème et le lieu désignent qui intervient. Pas de répartition manuelle, rien ne se perd.","rt.n0":"Nid-de-poule · Zone 4","rt.n1":"Équipe éclairage","rt.n2":"Prestataire voirie","rt.n3":"Service des eaux",
-"sl.t":"Des délais tenus","sl.p":"Compteurs, alertes avant dépassement, escalade.",
+"sl.t":"Des délais tenus",
 "ai.t":"Tri assisté par l'IA","ai.p":"Type et priorité suggérés, résumés clairs.","ai.c":"Éclairage public · Haute",
 "dp.t":"Doublons regroupés","dp.p":"Les signalements proches d'un même problème deviennent une seule intervention.","dp.c":"Signalé 3 fois",
 "pv.t":"Confidentialité dès la conception","pv.p":"Visages et plaques floutés sur le téléphone avant l'envoi.",
@@ -407,7 +483,8 @@ fr:{"nav.who":"Pour qui","nav.how":"Comment ça marche","nav.platform":"Platefor
 "bd.1":"Hébergé dans votre région","bd.2":"Connexion à deux facteurs","bd.3":"Journaux infalsifiables","call.t":"Vous préférez en parler ? Appelez-nous","bd.4":"Le nom de votre ville sur l'application",
 "f.name":"Nom complet","f.email":"E-mail professionnel","f.org":"Organisation","f.phone":"Téléphone","f.type":"Type d'organisation","f.choose":"Choisir…","f.t1":"Commune ou collectivité locale","f.t2":"Ministère ou organisme public","f.t3":"Opérateur ou prestataire de services","f.t4":"Autre","f.country":"Pays","f.date":"Date souhaitée","f.time":"Moment préféré","f.am":"Matin","f.pm":"Après-midi","f.any":"Indifférent","f.format":"Format","f.online":"En ligne","f.onsite":"Sur place","f.msg":"Message (facultatif)","f.msgph":"Taille de la ville, priorités, questions…","f.consent":"J'accepte qu'UrbanFix utilise ces informations pour me contacter au sujet de cette démo.","f.req":"champ obligatoire","f.submit":"Envoyer ma demande",
 "m.sending":"Envoi…","m.missing":"Merci de remplir les champs obligatoires.","m.email":"Merci de saisir une adresse e-mail valide.","m.ok":"Merci ! Votre demande a été envoyée. Nous vous contacterons pour confirmer la date.","m.err":"L'envoi n'a pas abouti. Réessayez ou écrivez-nous à "+TO+".","m.preview":"Aperçu uniquement : rien n'a été envoyé. Sur urbanfix.city, ce formulaire est envoyé à "+TO+".",
-"ft.tag":"La plateforme numérique de maintenance des espaces publics urbains.","ft.rights":"Tous droits réservés.","title":"UrbanFix – Chaque problème de rue, visible. Réparé plus vite."},
+"ft.tag":"La plateforme numérique de maintenance des espaces publics urbains.","ft.rights":"Tous droits réservés.","a1.4":"Suivre n'importe quel signalement et être prévenu de chaque changement","sl.p":"Compteurs, alertes avant dépassement et escalade sur trois niveaux, jusqu'aux contacts d'escalade de la collectivité.","ds.t":"Litiges tranchés équitablement","ds.p":"Quand une collectivité et un prestataire ne sont pas d'accord, un arbitre tranche. La décision est définitive et la cause du retard est enregistrée.","ask.new":"Nouveau","ask.title":"Posez une question sur votre ville. Obtenez la réponse en quelques secondes.","ask.p":"Responsables et décideurs posent leurs questions avec leurs mots, en arabe, français ou anglais. UrbanFix répond avec des chiffres, des tableaux et des graphiques, rédigés par l'IA à partir de vos propres données.","ask.b1":"Chaque chiffre est vérifié dans la base de données","ask.b2":"Chaque chiffre ouvre les signalements concernés","ask.b3":"Chacun ne voit que les données auxquelles il a accès","ask.b4":"Fonctionne avec le fournisseur d'IA de votre choix","ask.q":"Quelles zones ont le plus de réparations en retard ce mois-ci ?","ask.ai":"Rédigé par l'IA","ask.ok":"Tous les chiffres vérifiés sur les données","ask.a":"La zone 4 compte le plus de réparations en retard ce mois-ci (12), devant la zone 2 (8) et la zone 7 (5).","ask.z":"Zone","ask.link":"Voir les 12 signalements →","ask.ex":"Exemple",
+"title":"UrbanFix – Chaque problème de rue, visible. Réparé plus vite."},
 ar:{"nav.who":"لمن","nav.how":"كيف يعمل","nav.platform":"المنصة","cta.demo":"اطلب عرضًا تجريبيًا",
 "hero.t1":"كل مشكلة في الشارع، مرئية.","hero.t2":"وتُصلَح أسرع.","hero.lead":"تحوّل UrbanFix صور المواطنين إلى تدخّلات متابَعة للبلديات ومقدّمي خدماتها، من أول بلاغ حتى الإصلاح.",
 "who.1":"البلديات","who.2":"الوزارات","who.3":"المشغّلون والمقاولون","who.4":"المواطنون",
@@ -421,7 +498,7 @@ ar:{"nav.who":"لمن","nav.how":"كيف يعمل","nav.platform":"المنصة"
 "a3.t":"المواطنون","a3.p":"التقط صورة وأرسلها وتابعها حتى الإصلاح. دون استمارات ولا مكالمات.","a3.1":"صورة واحدة والـGPS يتكفّل بالباقي","a3.2":"متابعة بلاغ قريب موجود","a3.3":"تمويه الوجوه واللوحات",
 "pl.kick":"المنصة","pl.title":"كل ما تحتاجه المدينة للوفاء بوعودها",
 "rt.t":"توجيه ذكي","rt.p":"نوع المشكلة والمكان يحدّدان من يتدخّل. دون توزيع يدوي ولا بلاغات ضائعة.","rt.n0":"حفرة · المنطقة 4","rt.n1":"فريق الإنارة","rt.n2":"مقاول الطرقات","rt.n3":"مصلحة المياه",
-"sl.t":"آجال محترمة","sl.p":"عدّادات، وتنبيهات قبل التجاوز، وتصعيد.",
+"sl.t":"آجال محترمة",
 "ai.t":"فرز بمساعدة الذكاء الاصطناعي","ai.p":"اقتراح النوع والأولوية وملخّصات واضحة.","ai.c":"الإنارة العمومية · عالية",
 "dp.t":"تجميع البلاغات المكرّرة","dp.p":"البلاغات القريبة عن المشكلة نفسها تصبح تدخّلًا واحدًا.","dp.c":"أُبلغ عنه 3 مرات",
 "pv.t":"الخصوصية منذ التصميم","pv.p":"تمويه الوجوه ولوحات السيارات على الهاتف قبل الإرسال.",
@@ -432,7 +509,8 @@ ar:{"nav.who":"لمن","nav.how":"كيف يعمل","nav.platform":"المنصة"
 "bd.1":"استضافة في منطقتك","bd.2":"تحقّق بخطوتين","bd.3":"سجلّات محمية من التلاعب","call.t":"تفضّل الحديث؟ اتصل بنا","bd.4":"اسم مدينتك على التطبيق",
 "f.name":"الاسم الكامل","f.email":"البريد الإلكتروني المهني","f.org":"المؤسسة","f.phone":"الهاتف","f.type":"نوع المؤسسة","f.choose":"اختر…","f.t1":"بلدية أو سلطة محلية","f.t2":"وزارة أو هيكل عمومي","f.t3":"مشغّل أو مقدّم خدمات","f.t4":"أخرى","f.country":"البلد","f.date":"التاريخ المفضّل","f.time":"الوقت المفضّل","f.am":"صباحًا","f.pm":"بعد الظهر","f.any":"لا يهم","f.format":"طريقة العرض","f.online":"عن بُعد","f.onsite":"حضوريًا","f.msg":"رسالة (اختياري)","f.msgph":"حجم المدينة، الأولويات، أسئلتك…","f.consent":"أوافق على أن تستخدم UrbanFix هذه المعلومات للتواصل معي بخصوص هذا العرض.","f.req":"حقل إلزامي","f.submit":"أرسل طلبي",
 "m.sending":"جارٍ الإرسال…","m.missing":"يُرجى ملء الحقول الإلزامية.","m.email":"يُرجى إدخال بريد إلكتروني صحيح.","m.ok":"شكرًا! تم إرسال طلبك، وسنتواصل معك لتأكيد الموعد.","m.err":"تعذّر الإرسال. حاول مجددًا أو راسلنا على "+TO+".","m.preview":"معاينة فقط: لم يُرسَل أي شيء. على urbanfix.city يُرسَل هذا النموذج إلى "+TO+".",
-"ft.tag":"المنصة الرقمية لصيانة الفضاءات العامة الحضرية.","ft.rights":"جميع الحقوق محفوظة.","title":"UrbanFix – كل مشكلة في الشارع، مرئية، وتُصلَح أسرع."}
+"ft.tag":"المنصة الرقمية لصيانة الفضاءات العامة الحضرية.","ft.rights":"جميع الحقوق محفوظة.","a1.4":"متابعة أي بلاغ وتلقّي إشعار بكل تغيير","sl.p":"عدّادات، وتنبيهات قبل التجاوز، وتصعيد على ثلاثة مستويات حتى جهات التصعيد في البلدية.","ds.t":"حسم الخلافات بإنصاف","ds.p":"عند الخلاف بين البلدية ومقدّم الخدمة، يفصل حَكَم في الأمر. القرار نهائي ويُسجَّل سبب التأخير.","ask.new":"جديد","ask.title":"اطرح سؤالًا عن مدينتك، واحصل على الإجابة في ثوانٍ.","ask.p":"يطرح المسؤولون وصنّاع القرار أسئلتهم بكلماتهم، بالعربية أو الفرنسية أو الإنجليزية. وتجيب UrbanFix بأرقام وجداول ورسوم بيانية، يكتبها الذكاء الاصطناعي من بياناتكم.","ask.b1":"كل رقم يُتحقَّق منه في قاعدة البيانات","ask.b2":"كل رقم يفتح البلاغات المعنية","ask.b3":"لا يرى كل مستخدم إلا البيانات المسموح له بها","ask.b4":"يعمل مع مزوّد الذكاء الاصطناعي الذي تختارونه","ask.q":"ما المناطق التي سجّلت أكثر الإصلاحات المتأخرة هذا الشهر؟","ask.ai":"مكتوب بالذكاء الاصطناعي","ask.ok":"كل الأرقام مُتحقَّق منها في البيانات","ask.a":"سجّلت المنطقة 4 أكثر الإصلاحات المتأخرة هذا الشهر (12)، تليها المنطقة 2 (8) والمنطقة 7 (5).","ask.z":"المنطقة","ask.link":"عرض البلاغات الـ12 ←","ask.ex":"مثال",
+"title":"UrbanFix – كل مشكلة في الشارع، مرئية، وتُصلَح أسرع."}
 };
 
 /* ---- hero map ---- */

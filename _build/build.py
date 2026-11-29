@@ -18,11 +18,11 @@ LASTMOD = '2026-11-26'
 
 SEO = {
  'en': ("UrbanFix – Citizen issue reporting and public space maintenance platform",
-        "UrbanFix helps municipalities and their service providers turn citizens' photo reports into tracked, routed and fixed jobs. Mobile app and web back office, in Arabic, French and English."),
+        "UrbanFix helps municipalities and their service providers turn citizens' photo reports into tracked, routed and fixed jobs. Mobile app and web back office, in English, French and Arabic."),
  'fr': ("UrbanFix – Plateforme de signalement citoyen et de maintenance de l'espace public",
-        "UrbanFix aide les communes et leurs prestataires à transformer les signalements photo des citoyens en interventions suivies, orientées et réparées. Application mobile et back-office web, en arabe, français et anglais."),
+        "UrbanFix aide les communes et leurs prestataires à transformer les signalements photo des citoyens en interventions suivies, orientées et réparées. Application mobile et back-office web, en anglais, français et arabe."),
  'ar': ("UrbanFix – منصة بلاغات المواطنين وصيانة الفضاءات العامة",
-        "تساعد UrbanFix البلديات ومقدّمي خدماتها على تحويل بلاغات المواطنين المصوّرة إلى تدخّلات متابَعة ومحالة ومُصلَحة. تطبيق جوّال وواجهة إدارة على الويب، بالعربية والفرنسية والإنجليزية."),
+        "تساعد UrbanFix البلديات ومقدّمي خدماتها على تحويل بلاغات المواطنين المصوّرة إلى تدخّلات متابَعة ومحالة ومُصلَحة. تطبيق جوّال وواجهة إدارة على الويب، بالإنجليزية والفرنسية والعربية."),
 }
 
 tpl = (ROOT / '_build' / 'page.html').read_text(encoding='utf-8')
@@ -40,7 +40,7 @@ def head(lang):
         {"@type": "Organization", "@id": f"{SITE}/#org", "name": "UrbanFix", "url": f"{SITE}/",
          "logo": f"{SITE}/assets/logo-full.png",
          "contactPoint": {"@type": "ContactPoint", "telephone": "+216-55-588-291", "contactType": "sales",
-                          "availableLanguage": ["Arabic", "French", "English"]}},
+                          "availableLanguage": ["English", "French", "Arabic"]}},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "UrbanFix",
          "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": ["en", "fr", "ar"]},
         {"@type": "SoftwareApplication", "name": "UrbanFix", "applicationCategory": "BusinessApplication",
